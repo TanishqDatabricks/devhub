@@ -1,0 +1,8 @@
+.databricks/
+.venv/
+dbt_packages/
+dbt_profiles/.user.yml
+logs/
+target/
+__pycache__/
+

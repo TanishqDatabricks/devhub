@@ -1,0 +1,13 @@
+medallion_c75f7:
+  target: prod
+  outputs:
+    prod:
+      type: databricks
+      method: http
+      host: "{{ env_var('DBT_HOST') }}"
+      token: "{{ env_var('DBT_ACCESS_TOKEN') }}"
+      http_path: /sql/1.0/warehouses/dd43ee29fedd958d
+      catalog: main
+      schema: caj_c75f7
+      threads: 4
+

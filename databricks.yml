@@ -1,0 +1,27 @@
+bundle:
+  name: medallion-dbt-c75f7
+
+include:
+  - resources/*.yml
+
+variables:
+  git_url:
+    description: Public Git repository containing this dbt project.
+
+targets:
+  prod:
+    default: true
+    mode: production
+    workspace:
+      profile: DEFAULT
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/medallion-dbt-c75f7/${bundle.target}
+    variables:
+      git_url: https://github.com/TanishqDatabricks/devhub.git
+    permissions:
+      - user_name: ${workspace.current_user.userName}
+        level: CAN_MANAGE
+      - user_name: alexis.deschamps@databricks.com
+        level: CAN_MANAGE
+      - service_principal_name: 481680cf-ffc1-4b1c-9ae7-45af5cbecf20
+        level: CAN_MANAGE
+

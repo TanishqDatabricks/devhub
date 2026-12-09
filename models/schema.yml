@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: bronze_orders_c75f7
+    description: Randomly generated raw order records with intentionally light typing.
+    columns:
+      - name: source_record_id
+        data_tests:
+          - not_null
+          - unique
+
+  - name: silver_orders_c75f7
+    description: Validated, typed, and deduplicated orders.
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - unique
+      - name: customer_id
+        data_tests:
+          - not_null
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['placed', 'paid', 'shipped', 'cancelled']
+
+  - name: gold_daily_revenue_c75f7
+    description: Daily order and recognized-revenue metrics.
+    columns:
+      - name: order_date
+        data_tests:
+          - not_null
+          - unique
+      - name: daily_revenue
+        data_tests:
+          - not_null
+
